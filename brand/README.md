@@ -12,8 +12,8 @@ without lettering) followed by the wordmark (the lettering alone).
 | ---------------------------------------- | -------------------------------------------------------------- |
 | `pdxrust-logo-avatar.svg`                | Square avatar on the site's dark background                    |
 | `png/pdxrust-logo-avatar-{64..1024}.png` | GitHub and Discord avatars (512), Buttondown icon              |
-| `pdxrust-logo-dark-bg.svg`               | Transparent logo for dark backgrounds                          |
-| `pdxrust-logo-light-bg.svg`              | Transparent logo in the original black and orange colors       |
+| `pdxrust-logo-dark-bg.svg`               | Square transparent logo for dark backgrounds                   |
+| `pdxrust-logo-light-bg.svg`              | Square transparent logo in the original black and orange       |
 | `pdxrust-logo-icon-dark-bg.svg`          | Icon for dark backgrounds, copied to `static/logo.svg`         |
 | `pdxrust-logo-icon-light-bg.svg`         | Icon for light backgrounds                                     |
 | `pdxrust-wordmark-dark-bg.svg`           | Wordmark for dark backgrounds, copied to `static/wordmark.svg` |
@@ -53,8 +53,8 @@ Regenerate the PNG files after changing an SVG:
 for s in 64 128 256 512 1024; do
   rsvg-convert -w $s -h $s pdxrust-logo-avatar.svg -o png/pdxrust-logo-avatar-$s.png
 done
-rsvg-convert -w 512 pdxrust-logo-dark-bg.svg -o png/pdxrust-logo-dark-bg-512.png
-rsvg-convert -w 512 pdxrust-logo-light-bg.svg -o png/pdxrust-logo-light-bg-512.png
+rsvg-convert -w 512 -h 512 pdxrust-logo-dark-bg.svg -o png/pdxrust-logo-dark-bg-512.png
+rsvg-convert -w 512 -h 512 pdxrust-logo-light-bg.svg -o png/pdxrust-logo-light-bg-512.png
 
 for s in 32 64 128 256 512 1024; do
   rsvg-convert -w $s -h $s pdxrust-avatar.svg -o png/pdxrust-avatar-$s.png
