@@ -18,7 +18,7 @@ with [Leptos](https://leptos.dev) `view!` templates to plain HTML at build time.
 | `site.toml`            | Site title, headline, description, and signup and social links |
 | `events/YYYY/*.md`     | One file per event: TOML front matter, then Markdown           |
 | `templates/event.md`   | Starting point for a new event                                 |
-| `static/`              | Stylesheet, logo, icons and skyline, copied to `dist/` as-is   |
+| `static/`              | Stylesheet and images, copied to `dist/` as-is                 |
 | `brand/`               | Logo sources and PNG exports for Discord and Buttondown        |
 | `src/load.rs`          | Reads and validates `site.toml` and the event files            |
 | `src/event.rs`         | Event types                                                    |
@@ -110,7 +110,8 @@ events. Feed readers see entries again once, because feed entry IDs are URLs.
 
 ## Logo and trademarks
 
-The logo's gear is adapted from the Rust logo in
+The logo's Ferris is by Karen Rustad Tölva, public domain. The favicon's gear is
+adapted from the Rust logo in
 [rust-lang/rust-artwork](https://github.com/rust-lang/rust-artwork), © Rust
 Foundation, [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rust
 and the Rust logo are trademarks of the Rust Foundation. PDX Rust is a community

@@ -25,7 +25,7 @@ const ZONE: &str = "America/Los_Angeles";
 /// How many past talks the home page lists.
 const RECENT_TALKS: usize = 5;
 
-/// License of the Rust logo artwork the site's logo is adapted from.
+/// License of the Rust logo artwork the favicon is adapted from.
 const CC_BY: &str = "https://creativecommons.org/licenses/by/4.0/";
 
 /// A generated file and where it goes in the output directory.
@@ -143,10 +143,8 @@ fn page<V: IntoView + 'static>(
                     <header class="site">
                         <div class="wrap row">
                             <a class="brand" href="/" aria-label="PDX Rust home">
-                                <img src="/logo.svg" alt="" width="52" height="52" />
-                                <span class="wordmark">
-                                    "pdx"<span class="accent">"rust"</span>
-                                </span>
+                                <img src="/logo.svg" alt="" width="65" height="60" />
+                                <img src="/wordmark.svg" alt="" width="100" height="27" />
                             </a>
                             <nav aria-label="Main">
                                 <NavLink href="/" label="Upcoming" current=nav == Nav::Upcoming />
@@ -211,9 +209,10 @@ fn Footer(site: Site) -> impl IntoView {
                 </nav>
                 <p class="legal">
                     "A community meetup, not an official Rust Project event or endorsed by the Rust \
-                     Project. Rust and the Rust logo are trademarks of the Rust Foundation. The logo's \
-                     gear is adapted from the Rust logo, © Rust Foundation, "
-                    <a href=CC_BY>"CC-BY 4.0"</a> "."
+                     Project. Rust and the Rust logo are trademarks of the Rust Foundation. The \
+                     favicon's gear is adapted from the Rust logo, © Rust Foundation, "
+                    <a href=CC_BY>"CC-BY 4.0"</a> ". Ferris the crab is by Karen Rustad Tölva, \
+                    public domain."
                 </p>
             </div>
         </footer>
