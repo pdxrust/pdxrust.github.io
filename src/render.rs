@@ -279,20 +279,23 @@ fn NextEvent(upcoming: Vec<Event>) -> impl IntoView {
     };
     let later: Vec<_> = upcoming.collect();
     let also = (!later.is_empty()).then(|| {
-        let links = later
+        let items = later
             .into_iter()
-            .enumerate()
-            .map(|(i, event)| {
+            .map(|event| {
                 let href = format!("/events/{}/", event.slug);
-                let date = local(event.start).strftime(", %a %b %-d").to_string();
+                let date = local(event.start).strftime("%a %b %-d").to_string();
                 view! {
-                    {(i > 0).then_some("; ")}
-                    <a href=href>{event.title}</a>
-                    {date}
+                    <li>
+                        <time datetime=machine_time(event.start)>{date}</time>
+                        <a href=href>{event.title}</a>
+                    </li>
                 }
             })
             .collect_view();
-        view! { <p class="also">"Also coming up: " {links}</p> }
+        view! {
+            <h3 class="also-heading">"Also coming up"</h3>
+            <ul class="also">{items}</ul>
+        }
     });
 
     let href = format!("/events/{}/", next.slug);
@@ -318,13 +321,18 @@ fn NextEvent(upcoming: Vec<Event>) -> impl IntoView {
                         <a href=href.clone()>{next.title.clone()}</a>
                     </h3>
                     {(!speakers.is_empty()).then(|| view! { <p class="speakers">{speakers}</p> })}
-                    <p class="meta">
-                        {format!("{} · {}", time_range(&next), place(&next.location))}
+                    <p class="when-where">
+                        <span class="when">{time_range(&next)}</span>
+                        <span class="where">{place(&next.location)}</span>
                     </p>
                     <div class="summary" inner_html=summary></div>
-                    <p class="actions">
-                        <a href=href.clone()>"Details"</a>
-                        <a href=format!("{href}event.ics")>"Add to calendar"</a>
+                    <p class="cta">
+                        <a class="button small" href=href.clone()>
+                            "Details"
+                        </a>
+                        <a class="button small secondary" href=format!("{href}event.ics")>
+                            "Add to calendar"
+                        </a>
                     </p>
                 </div>
             </article>
