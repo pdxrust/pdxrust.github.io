@@ -293,7 +293,7 @@ fn NextEvent(upcoming: Vec<Event>) -> impl IntoView {
             })
             .collect_view();
         view! {
-            <h3 class="also-heading">"Also coming up"</h3>
+            <h3 class="also-heading">"Coming up"</h3>
             <ul class="also">{items}</ul>
         }
     });
@@ -330,7 +330,7 @@ fn NextEvent(upcoming: Vec<Event>) -> impl IntoView {
                         <a class="button small" href=href.clone()>
                             "Details"
                         </a>
-                        <a class="button small secondary" href=format!("{href}event.ics")>
+                        <a class="button secondary small" href=format!("{href}event.ics")>
                             "Add to calendar"
                         </a>
                     </p>
@@ -635,7 +635,7 @@ mod tests {
             .expect("recent talks section");
         assert!(next.contains("/events/2026-11-12-new/") && !next.contains("2026-01-10-old"));
         assert!(recent.contains("/events/2026-01-10-old/"));
-        assert!(next.contains("Also coming up") && next.contains("/events/2026-12-01-off/"));
+        assert!(next.contains("Coming up") && next.contains("/events/2026-12-01-off/"));
         assert!(past.contains("/events/2026-01-10-old/") && !past.contains("2026-11-12-new"));
         assert!(find(&pages, "events/2026-01-10-old/index.html").contains("<h1>Old</h1>"));
     }
