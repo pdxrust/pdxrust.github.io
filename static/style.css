@@ -240,33 +240,61 @@ header.site nav a[aria-current="page"] {
 .featured {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem 2rem;
-  padding-block: 2rem;
-  border-top: 2px solid var(--accent);
-  border-bottom: 1px solid var(--border);
+  gap: 1.5rem 2.5rem;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--bg-raised);
 }
 
 .date-block {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  align-self: flex-start;
   width: 7.5rem;
+  padding-right: 2rem;
+  border-right: 1px solid var(--border);
   line-height: 1;
 }
 
 .date-block .dow,
 .date-block .month {
   color: var(--muted);
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .date-block .day {
-  margin: 0.4rem 0;
+  margin: 0.35rem 0;
+  color: var(--accent);
   font-size: 4.5rem;
   font-weight: 800;
   letter-spacing: -0.04em;
+}
+
+/* Too narrow for the date beside the body: lay it out on one line above it. */
+@media (max-width: 40rem) {
+  .featured {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .date-block {
+    flex-direction: row;
+    gap: 0.6rem;
+    align-items: baseline;
+    width: auto;
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .date-block .day {
+    margin: 0;
+    font-size: 2.5rem;
+  }
 }
 
 .featured-body {
@@ -299,11 +327,35 @@ header.site nav a[aria-current="page"] {
 
 .speakers {
   font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.when-where {
+  display: flex;
+  flex-direction: column;
+}
+
+.when {
+  font-weight: 600;
+}
+
+.where {
+  color: var(--muted);
 }
 
 .summary {
   max-width: 40rem;
   color: #d8ccc3;
+}
+
+.featured-body .cta {
+  margin-top: 0.6rem;
+}
+
+.button.small {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  font-size: 0.95rem;
 }
 
 .actions {
@@ -313,9 +365,37 @@ header.site nav a[aria-current="page"] {
   font-weight: 700;
 }
 
-.also {
-  margin: 1rem 0 0;
+.also-heading {
+  margin: 2rem 0 0.25rem;
   color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.also {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.also li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.also time {
+  flex: 0 0 7rem;
+  color: var(--faint);
+}
+
+.also a {
+  color: var(--fg);
+  font-weight: 600;
 }
 
 .kind {
