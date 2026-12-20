@@ -8,12 +8,14 @@ a single file.
 1. Copy [`templates/event.md`](templates/event.md) into the `events/` folder
    for the event's year, named with the date and a short name. For a December
    10, 2026 talk on async closures, that's 2026-12-10-async-closures.md in
-   `events/2026/`.
+   `events/2026/`.  (Generally it's the second Thursday of a month, at PSU.)
 2. Fill in the fields. The comments in the template explain each one, and you
    can delete them.
 3. Write a short description below the closing `+++`. The first paragraph
    appears on the home page.
 4. Open a pull request. CI checks the file and lists every problem it finds.
+
+## Event file format
 
 The file name rules are lowercase letters, digits and single hyphens after the
 date. The year folder must match the year in the file name.
