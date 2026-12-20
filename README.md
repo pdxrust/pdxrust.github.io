@@ -54,14 +54,20 @@ links, and the address isn't stored in the repository.
 ## Deployment
 
 `.github/workflows/site.yml` runs `just check`, `lint`, `test` and `build` on
-every push and pull request, and `just audit` in a separate job. On `main` it
-builds with the address from the Pages settings and deploys to GitHub Pages.
+every push and pull request. On `main` it builds with the address from the
+Pages settings and deploys to GitHub Pages.
+
+`.github/workflows/audit.yml` runs `just audit` weekly, and on pushes and pull
+requests that change `Cargo.lock`, a `Cargo.toml`, `deny.toml`, the `justfile`
+or a workflow. A pull request that only adds an event file skips it, so a new
+advisory doesn't show up as a failure on an unrelated change. Dependabot
+security updates, turned on in the repository settings, open a fix PR when an
+advisory has a patched release.
 
 A daily scheduled run moves ended events from the home page to the past page.
 It builds and deploys only when `just due` prints `true`. Otherwise the site
 would come out the same: pages change only when an event ends, and feed and
-calendar dates come from git, not the clock. The audit job runs every day
-either way.
+calendar dates come from git, not the clock.
 
 GitHub disables scheduled workflows after 60 days without repository activity.
 If the home page stops updating, re-enable the workflow under Actions.
