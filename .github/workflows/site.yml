@@ -9,8 +9,8 @@ on:
     branches: [main]
   pull_request:
   # Daily rebuild, so events that have ended move from the home page to the past page. It only
-  # builds and deploys when `just due` says an event ended in the last 48 hours, and the audit job
-  # runs every day. 10:17 UTC is 3:17 AM in Portland during daylight saving time.
+  # builds and deploys when `just due` says an event ended in the last 48 hours. 10:17 UTC is
+  # 3:17 AM in Portland during daylight saving time.
   schedule:
     - cron: "17 10 * * *"
   workflow_dispatch:
@@ -50,18 +50,6 @@ jobs:
         run: just test
       - if: steps.due.outputs.run == 'true'
         run: just build
-
-  # Separate from `check` so a newly published advisory doesn't block the daily rebuild.
-  audit:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
-        with:
-          tool: just@1.41.0,cargo-deny@0.19.0
-      - run: just audit
 
   deploy:
     if: >-

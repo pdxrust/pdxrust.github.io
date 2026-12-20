@@ -1,0 +1,78 @@
+# Runs `cargo deny` over the dependency tree.
+#
+# Separate from the site workflow so a newly published advisory doesn't block the daily rebuild.
+# Pull requests and pushes only run it when they touch dependencies or CI, so a PR that adds an
+# event file doesn't show an unrelated failure. When the audit fails outside a pull request, the
+# `fix` job opens a PR if `cargo update` clears it.
+name: Audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Cargo.lock
+      - "**/Cargo.toml"
+      - deny.toml
+      - justfile
+      - .github/workflows/**
+  pull_request:
+    paths:
+      - Cargo.lock
+      - "**/Cargo.toml"
+      - deny.toml
+      - justfile
+      - .github/workflows/**
+  # Mondays at 10:17 UTC, the same time of day as the site's daily rebuild.
+  schedule:
+    - cron: "17 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: just@1.41.0,cargo-deny@0.19.0
+      - run: just audit
+
+  # Most RustSec advisories are fixed by a semver-compatible release, and many never get a GitHub
+  # advisory, so Dependabot never opens a PR for them. This job tries `cargo update` and opens a PR
+  # when that clears the audit. It fails, and the failure email is sent, only when the fix needs a
+  # person. It never runs on pull requests, so the token is never exposed to PR code.
+  fix:
+    needs: audit
+    if: >-
+      failure() && github.event_name != 'pull_request' &&
+      github.repository_owner == 'pdxrust'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: just@1.41.0,cargo-deny@0.19.0
+      - run: cargo update
+      - run: just audit
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          # A PR opened with the default token does not trigger CI. AUDIT_PR_TOKEN is a
+          # fine-grained token scoped to this repository: contents and pull requests, read and
+          # write.
+          token: ${{ secrets.AUDIT_PR_TOKEN }}
+          branch: security/cargo-update
+          delete-branch: true
+          commit-message: Update Cargo.lock to clear security advisories
+          title: Update Cargo.lock to clear security advisories
+          body: |
+            The audit failed, and `cargo update` clears it.
+
+            See the [audit run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) for the advisories.
+          assignees: lukexor
