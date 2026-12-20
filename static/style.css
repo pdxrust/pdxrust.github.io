@@ -76,26 +76,13 @@ img {
 /* Header */
 
 header.site .row {
-  padding-block: 1.25rem;
+  padding-block: 1rem;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: var(--fg);
-  text-decoration: none;
-}
-
-.wordmark {
-  font-family: var(--mono);
-  font-size: 1.4rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-
-.accent {
-  color: var(--accent);
 }
 
 header.site nav {
