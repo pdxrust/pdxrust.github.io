@@ -15,6 +15,8 @@ a single file.
    appears on the home page.
 4. Open a pull request. CI checks the file and lists every problem it finds.
 
+## Event file format
+
 The file name rules are lowercase letters, digits and single hyphens after the
 date. The year folder must match the year in the file name.
 
