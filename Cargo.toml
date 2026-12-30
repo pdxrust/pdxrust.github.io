@@ -2,7 +2,7 @@
 name = "build-site"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.98.1"
+rust-version = "1.101.0"
 description = "Static site generator for the PDX Rust meetup"
 license = "MIT OR Apache-2.0"
 publish = false
